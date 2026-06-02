@@ -5,7 +5,7 @@ const TOTAL_FRAMES = 240;
 
 export default function Loader({ onComplete }) {
   const [progress, setProgress] = useState(0);
-  const [loaded, setLoaded] = useState(false);
+  const [, setLoaded] = useState(false);
   const [show, setShow] = useState(true);
   const loadedCount = useRef(0);
 
@@ -65,7 +65,7 @@ export default function Loader({ onComplete }) {
       {show && (
         <motion.div
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
-          style={{ background: '#050505' }}
+          style={{ background: '#080808' }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
         >
@@ -76,7 +76,7 @@ export default function Loader({ onComplete }) {
             transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
             className="mb-12 text-center"
           >
-            <div className="text-5xl font-black tracking-tighter mb-1" style={{ color: '#E8001D', fontFamily: 'Inter', letterSpacing: '-0.04em' }}>
+            <div className="text-5xl mb-1" style={{ color: 'var(--white)', fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.02em' }}>
               Coca‑Cola
             </div>
             <div style={{ height: '1px', background: 'linear-gradient(90deg, transparent, rgba(232,0,29,0.6), transparent)', marginTop: '8px' }} />
@@ -87,13 +87,27 @@ export default function Loader({ onComplete }) {
 
           {/* Progress bar */}
           <div className="w-64 relative">
+            {/* Orange glow behind the bar */}
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                top: '-12px',
+                bottom: '-12px',
+                background: 'radial-gradient(ellipse at center, rgba(255,85,0,0.2) 0%, transparent 70%)',
+                filter: 'blur(8px)',
+                pointerEvents: 'none',
+              }}
+            />
             <div
               style={{
                 width: '100%',
-                height: '1px',
+                height: '2px',
                 background: 'rgba(255,255,255,0.08)',
                 position: 'relative',
                 overflow: 'hidden',
+                borderRadius: '999px',
               }}
             >
               <motion.div
@@ -102,7 +116,9 @@ export default function Loader({ onComplete }) {
                   top: 0,
                   left: 0,
                   height: '100%',
-                  background: 'linear-gradient(90deg, #B0001A, #E8001D, #FF4D5E)',
+                  background: 'linear-gradient(90deg, var(--red), var(--orange))',
+                  boxShadow: '0 0 16px rgba(255,85,0,0.7)',
+                  borderRadius: '999px',
                 }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.2, ease: 'linear' }}

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
 
 const NAV_LINKS = ['Story', 'Craft', 'Experience', 'Limited'];
@@ -33,14 +33,14 @@ function SocialLink({ href, children }) {
       whileHover={{ scale: 1.15 }}
       whileTap={{ scale: 0.9 }}
       style={{
-        color: 'rgba(248,244,240,0.35)',
+        color: 'rgba(245,240,235,0.4)',
         display: 'flex',
         alignItems: 'center',
         transition: 'color 0.3s',
         cursor: 'pointer',
       }}
-      onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(248,244,240,0.75)'; }}
-      onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(248,244,240,0.35)'; }}
+      onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(245,240,235,0.85)'; }}
+      onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(245,240,235,0.4)'; }}
     >
       {children}
     </motion.a>
@@ -50,6 +50,7 @@ function SocialLink({ href, children }) {
 /* ─── Navigation ──────────────────────────────────────────────────── */
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -81,13 +82,13 @@ export default function Navigation() {
           left: 0,
           right: 0,
           zIndex: 100,
-          padding: scrolled ? '14px 48px' : '26px 48px',
+          padding: scrolled ? '14px 48px' : '24px 48px',
           transition: 'padding 0.5s cubic-bezier(0.23, 1, 0.32, 1), background 0.5s',
-          background: scrolled ? 'rgba(5,5,5,0.72)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(28px)' : 'none',
-          WebkitBackdropFilter: scrolled ? 'blur(28px)' : 'none',
+          background: scrolled ? 'rgba(8,8,8,0.85)' : 'transparent',
+          backdropFilter: scrolled ? 'blur(20px)' : 'none',
+          WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
           borderBottom: scrolled
-            ? '1px solid rgba(255,255,255,0.04)'
+            ? '1px solid var(--border)'
             : '1px solid transparent',
         }}
       >
@@ -96,24 +97,24 @@ export default function Navigation() {
           {/* ── Logo ── */}
           <motion.div whileHover={{ scale: 1.02 }} style={{ cursor: 'pointer', flexShrink: 0 }}>
             <div style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 900,
-              fontSize: '20px',
-              letterSpacing: '-0.04em',
-              color: '#E8001D',
+              fontFamily: 'var(--font-display)',
+              fontWeight: 800,
+              fontSize: '21px',
+              letterSpacing: '-0.02em',
+              color: 'var(--white)',
               userSelect: 'none',
               lineHeight: 1,
             }}>
               Coca‑Cola
             </div>
             <div style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 200,
+              fontFamily: 'var(--font-body)',
+              fontWeight: 400,
               fontSize: '8px',
-              letterSpacing: '0.3em',
-              color: 'rgba(248,244,240,0.3)',
+              letterSpacing: '0.34em',
+              color: 'var(--muted)',
               textTransform: 'uppercase',
-              marginTop: '3px',
+              marginTop: '4px',
             }}>
               Since 1886
             </div>
@@ -122,7 +123,7 @@ export default function Navigation() {
           {/* ── Center nav links ── */}
           <div
             className="nav-links"
-            style={{ display: 'flex', alignItems: 'center', gap: '48px' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '44px' }}
           >
             {NAV_LINKS.map((link) => (
               <div
@@ -130,15 +131,15 @@ export default function Navigation() {
                 onMouseMove={(e) => onLinkMouseMove(e, e.currentTarget)}
                 onMouseLeave={(e) => onLinkMouseLeave(e.currentTarget)}
                 style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 300,
-                  fontSize: '11px',
-                  letterSpacing: '0.22em',
+                  fontFamily: 'var(--font-body)',
+                  fontWeight: 500,
+                  fontSize: '13px',
+                  letterSpacing: '0.08em',
                   textTransform: 'uppercase',
-                  color: 'rgba(248,244,240,0.5)',
+                  color: 'var(--muted)',
                   cursor: 'pointer',
                   position: 'relative',
-                  paddingBottom: '2px',
+                  paddingBottom: '3px',
                   transition: 'color 0.3s',
                 }}
                 className="nav-item"
@@ -167,51 +168,56 @@ export default function Navigation() {
               style={{
                 width: '1px',
                 height: '18px',
-                background: 'rgba(255,255,255,0.1)',
+                background: 'var(--border-hover)',
               }}
             />
 
-            {/* CTA */}
+            {/* CTA pill */}
             <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+              className="nav-cta"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               style={{
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: 400,
-                fontSize: '10px',
-                letterSpacing: '0.22em',
+                fontFamily: 'var(--font-body)',
+                fontWeight: 600,
+                fontSize: '12px',
+                letterSpacing: '0.08em',
                 textTransform: 'uppercase',
-                color: '#050505',
-                background: '#E8001D',
+                color: 'var(--white)',
+                background: 'var(--red)',
                 border: 'none',
-                padding: '10px 22px',
+                padding: '12px 26px',
                 cursor: 'pointer',
-                borderRadius: '2px',
-                transition: 'background 0.3s, box-shadow 0.3s',
+                borderRadius: 'var(--radius-pill)',
+                boxShadow: '0 0 20px rgba(232,0,29,0.3)',
+                transition: 'box-shadow 0.3s',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#FF1F34';
-                e.currentTarget.style.boxShadow = '0 0 30px rgba(232,0,29,0.5)';
+                e.currentTarget.style.boxShadow = '0 0 30px rgba(232,0,29,0.55)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#E8001D';
-                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(232,0,29,0.3)';
               }}
             >
               Order Now
             </motion.button>
 
             {/* Hamburger (mobile only) */}
-            <button className="nav-burger" style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              display: 'none', flexDirection: 'column', gap: '5px', padding: '4px',
-            }}>
+            <button
+              className="nav-burger"
+              aria-label="Open menu"
+              onClick={() => setMenuOpen(true)}
+              style={{
+                background: 'none', border: 'none', cursor: 'pointer',
+                display: 'none', flexDirection: 'column', gap: '5px', padding: '4px',
+              }}
+            >
               {[0, 1, 2].map((i) => (
                 <span key={i} style={{
                   display: 'block',
                   width: i === 1 ? '18px' : '24px',
-                  height: '1px',
-                  background: 'rgba(248,244,240,0.7)',
+                  height: '1.5px',
+                  background: 'var(--white)',
                 }} />
               ))}
             </button>
@@ -219,22 +225,117 @@ export default function Navigation() {
         </div>
       </motion.nav>
 
+      {/* ── Mobile full-screen overlay ── */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 200,
+              background: 'rgba(8,8,8,0.97)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+              display: 'flex',
+              flexDirection: 'column',
+              padding: '32px',
+            }}
+          >
+            {/* Close */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button
+                aria-label="Close menu"
+                onClick={() => setMenuOpen(false)}
+                style={{
+                  background: 'none', border: 'none', cursor: 'pointer',
+                  color: 'var(--white)', fontSize: '32px', lineHeight: 1,
+                  fontFamily: 'var(--font-body)', fontWeight: 300, padding: '4px 12px',
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            {/* Links */}
+            <div style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              gap: '8px',
+            }}>
+              {NAV_LINKS.map((link, i) => (
+                <motion.div
+                  key={link}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.12 + i * 0.07, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                  onClick={() => setMenuOpen(false)}
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 800,
+                    fontSize: 'clamp(40px, 12vw, 64px)',
+                    letterSpacing: '-0.02em',
+                    color: 'var(--white)',
+                    lineHeight: 1.1,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {link}
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Footer row inside overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.45, duration: 0.5 }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+            >
+              <div style={{
+                fontFamily: 'var(--font-body)',
+                fontWeight: 400,
+                fontSize: '11px',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                color: 'var(--muted)',
+              }}>
+                Est. 1886
+              </div>
+              <div style={{ display: 'flex', gap: '20px', color: 'var(--white)' }}>
+                <SocialLink href="#"><IconInstagram /></SocialLink>
+                <SocialLink href="#"><IconX /></SocialLink>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <style>{`
-        .nav-item:hover { color: rgba(248,244,240,0.9) !important; }
+        .nav-item:hover { color: var(--white) !important; }
         .nav-underline {
           position: absolute;
           bottom: 0; left: 0;
-          width: 0%; height: 1px;
-          background: #E8001D;
-          transition: width 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+          width: 100%; height: 1.5px;
+          background: var(--red);
+          transform: scaleX(0);
+          transform-origin: left center;
+          transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
           display: block;
+          will-change: transform;
         }
-        .nav-item:hover .nav-underline { width: 100% !important; }
+        .nav-item:hover .nav-underline { transform: scaleX(1); }
 
         @media (max-width: 900px) {
           .nav-links   { display: none !important; }
           .nav-socials { display: none !important; }
           .nav-divider { display: none !important; }
+          .nav-cta     { display: none !important; }
           .nav-burger  { display: flex !important; }
         }
         @media (max-width: 480px) {

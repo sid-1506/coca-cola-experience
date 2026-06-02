@@ -23,10 +23,14 @@ export default function MarqueeSection() {
           from { transform: translateX(0); }
           to   { transform: translateX(-33.3333%); }
         }
+        .marquee-mask {
+          -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
         .marquee-track {
           display: flex;
           align-items: center;
-          gap: 52px;
+          gap: 48px;
           white-space: nowrap;
           animation: marqueeScroll 28s linear infinite;
           will-change: transform;
@@ -41,34 +45,43 @@ export default function MarqueeSection() {
           position: 'relative',
           zIndex: 10,
           overflow: 'hidden',
-          padding: '22px 0',
-          background: 'rgba(5,5,5,0.55)',
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
-          borderTop:    '1px solid rgba(255,255,255,0.045)',
-          borderBottom: '1px solid rgba(255,255,255,0.045)',
+          padding: '18px 0',
+          background: 'var(--bg-surface)',
+          borderTop:    '1px solid var(--border)',
+          borderBottom: '1px solid var(--border)',
         }}
       >
-        <div className="marquee-track">
-          {TRACK.map((item, i) => (
-            <span
-              key={i}
-              style={{
-                fontFamily: 'Inter, sans-serif',
-                fontWeight: item === '·' ? 400 : 200,
-                fontSize: '10px',
-                letterSpacing: item === '·' ? '0' : '0.32em',
-                textTransform: 'uppercase',
-                color: item === '·'
-                  ? 'rgba(232,0,29,0.7)'
-                  : 'rgba(248,244,240,0.22)',
-                flexShrink: 0,
-                lineHeight: 1,
-              }}
-            >
-              {item}
-            </span>
-          ))}
+        <div className="marquee-mask">
+          <div className="marquee-track">
+            {TRACK.map((item, i) => {
+              // Phrases sit at even indices; separators at odd. Alternate
+              // phrase colors deterministically by phrase number (i / 2).
+              const isSep = item === '·';
+              const isRed = !isSep && Math.floor(i / 2) % 2 === 1;
+
+              return (
+                <span
+                  key={i}
+                  style={{
+                    fontFamily: isSep ? 'var(--font-body)' : 'var(--font-display)',
+                    fontWeight: isSep ? 400 : 700,
+                    fontSize: isSep ? '14px' : '13px',
+                    letterSpacing: isSep ? '0' : '0.15em',
+                    textTransform: 'uppercase',
+                    color: isSep
+                      ? 'rgba(232,0,29,0.5)'
+                      : isRed
+                        ? 'var(--red)'
+                        : 'var(--white)',
+                    flexShrink: 0,
+                    lineHeight: 1,
+                  }}
+                >
+                  {item}
+                </span>
+              );
+            })}
+          </div>
         </div>
       </div>
     </>

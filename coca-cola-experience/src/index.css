@@ -1,14 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Syne:wght@400;700;800&display=swap');
 @import "tailwindcss";
 
 /* ─── Design tokens ─────────────────────────────────────────────────── */
 :root {
+  /* Surfaces */
+  --bg:           #080808;
+  --bg-surface:   #111111;
+  --bg-card:      #161616;
+
+  /* Brand accents */
+  --red:          #E8001D;
+  --orange:       #FF5500;
+  --orange-glow:  rgba(255, 85, 0, 0.15);
+  --amber:        #FF8C00;
+
+  /* Text */
+  --white:        #F5F0EB;
+  --muted:        rgba(245, 240, 235, 0.5);
+
+  /* Borders */
+  --border:       rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+
+  /* Type */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Radii */
+  --radius-sm:    8px;
+  --radius-md:    14px;
+  --radius-lg:    24px;
+  --radius-pill:  999px;
+
+  /* ── Backward-compat aliases (existing components reference these) ── */
   --coca-red:     #E8001D;
   --coca-crimson: #B0001A;
   --coca-deep:    #6B0010;
-  --coca-black:   #050505;
-  --coca-dark:    #0A0A0A;
-  --coca-white:   #F8F4F0;
+  --coca-black:   #080808;
+  --coca-dark:    #111111;
+  --coca-white:   #F5F0EB;
   --coca-silver:  #C8C4C0;
   --glow-red:     rgba(232, 0, 29, 0.4);
   --glow-crimson: rgba(176, 0, 26, 0.3);
@@ -24,14 +54,14 @@
 /* ─── Document base ──────────────────────────────────────────────────── */
 html {
   scroll-behavior: auto;
-  background: var(--coca-black);
+  background: var(--bg);
   overflow-x: hidden;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--coca-black);
-  color: var(--coca-white);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--white);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -74,15 +104,15 @@ html.lenis { height: auto; }
 
 /* ─── Typography helpers ─────────────────────────────────────────────── */
 .font-display {
-  font-family: 'Inter', sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
 }
 .font-luxury {
-  font-family: 'Inter', sans-serif;
-  font-weight: 200;
-  letter-spacing: 0.3em;
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 

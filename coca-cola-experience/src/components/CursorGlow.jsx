@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
 export default function CursorGlow() {
-  const dotRef  = useRef(null);
-  const ringRef = useRef(null);
+  const dotRef   = useRef(null);
+  const ringRef  = useRef(null);
+  const auraRef  = useRef(null);
   const activeRef = useRef(false);
 
   useEffect(() => {
@@ -13,51 +14,55 @@ export default function CursorGlow() {
 
     const dot  = dotRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const aura = auraRef.current;
+    if (!dot || !ring || !aura) return;
 
     // Hide system cursor
     document.documentElement.style.cursor = 'none';
 
-    // Start both elements offscreen + invisible
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50, opacity: 0 });
+    // Start elements offscreen + invisible
+    gsap.set([dot, ring, aura], { xPercent: -50, yPercent: -50, opacity: 0 });
 
     /* ── Pointer tracking ── */
     const onMove = ({ clientX: x, clientY: y }) => {
-      gsap.to(dot, {
-        x,
-        y,
-        duration: 0.05,
-        ease: 'none',
-        opacity: 1,
-      });
-      gsap.to(ring, {
-        x,
-        y,
-        duration: 0.38,
-        ease: 'power2.out',
-        opacity: 1,
-      });
+      gsap.to(dot,  { x, y, duration: 0.05, ease: 'none', opacity: 1 });
+      gsap.to(ring, { x, y, duration: 0.38, ease: 'power2.out', opacity: 1 });
+      // Aura: very slow follow (lerp ≈ 0.05 feel)
+      gsap.to(aura, { x, y, duration: 1.5, ease: 'power2.out', opacity: 1 });
     };
 
     /* ── Hover states ── */
     const onEnter = () => {
       if (activeRef.current) return;
       activeRef.current = true;
-      gsap.to(ring, { scale: 2.4, borderColor: 'rgba(232,0,29,0.9)', duration: 0.3, ease: 'power2.out' });
-      gsap.to(dot,  { scale: 0,   duration: 0.25 });
+      // 36px → 52px ≈ scale 1.44, fill with soft orange
+      gsap.to(ring, {
+        scale: 1.44,
+        backgroundColor: 'rgba(255,85,0,0.08)',
+        borderColor: 'rgba(255,85,0,0.9)',
+        duration: 0.3,
+        ease: 'power2.out',
+      });
+      gsap.to(dot, { scale: 0, duration: 0.25 });
     };
 
     const onLeave = () => {
       activeRef.current = false;
-      gsap.to(ring, { scale: 1, borderColor: 'rgba(232,0,29,0.55)', duration: 0.35, ease: 'power2.out' });
-      gsap.to(dot,  { scale: 1, duration: 0.3 });
+      gsap.to(ring, {
+        scale: 1,
+        backgroundColor: 'rgba(255,85,0,0)',
+        borderColor: 'rgba(255,85,0,0.6)',
+        duration: 0.35,
+        ease: 'power2.out',
+      });
+      gsap.to(dot, { scale: 1, duration: 0.3 });
     };
 
     /* ── Click ripple ── */
     const onClick = () => {
       gsap.timeline()
-        .to(ring, { scale: 1.8, opacity: 0.4, duration: 0.15 })
-        .to(ring, { scale: activeRef.current ? 2.4 : 1, opacity: 1, duration: 0.3, ease: 'power2.out' });
+        .to(ring, { scale: activeRef.current ? 1.7 : 1.4, opacity: 0.4, duration: 0.15 })
+        .to(ring, { scale: activeRef.current ? 1.44 : 1, opacity: 1, duration: 0.3, ease: 'power2.out' });
     };
 
     window.addEventListener('mousemove', onMove);
@@ -95,10 +100,10 @@ export default function CursorGlow() {
           pointerEvents: 'none',
           top: 0,
           left: 0,
-          width: '8px',
-          height: '8px',
+          width: '6px',
+          height: '6px',
           borderRadius: '50%',
-          background: '#E8001D',
+          background: 'var(--red)',
           boxShadow: '0 0 8px rgba(232,0,29,0.9)',
           willChange: 'transform',
         }}
@@ -115,7 +120,24 @@ export default function CursorGlow() {
           width: '36px',
           height: '36px',
           borderRadius: '50%',
-          border: '1px solid rgba(232,0,29,0.55)',
+          border: '1.5px solid rgba(255,85,0,0.6)',
+          backgroundColor: 'rgba(255,85,0,0)',
+          willChange: 'transform',
+        }}
+      />
+      {/* Large slow-follow aura */}
+      <div
+        ref={auraRef}
+        style={{
+          position: 'fixed',
+          zIndex: 99997,
+          pointerEvents: 'none',
+          top: 0,
+          left: 0,
+          width: '120px',
+          height: '120px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(255,85,0,0.04) 0%, transparent 70%)',
           willChange: 'transform',
         }}
       />

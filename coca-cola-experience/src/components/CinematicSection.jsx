@@ -157,10 +157,11 @@ export default function CinematicSection() {
               >
                 <span
                   style={{
-                    fontFamily: 'Inter, sans-serif',
+                    fontFamily: 'var(--font-display)',
                     fontWeight: 700,
-                    fontSize: '11px',
-                    letterSpacing: '0.25em',
+                    fontStyle: 'italic',
+                    fontSize: '18px',
+                    letterSpacing: '0.04em',
                     color: 'rgba(232,0,29,0.6)',
                   }}
                 >
@@ -180,14 +181,14 @@ export default function CinematicSection() {
               {/* Headline */}
               <h2
                 style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 900,
-                  fontSize: 'clamp(44px, 6.5vw, 96px)',
-                  letterSpacing: '-0.045em',
-                  lineHeight: 0.95,
-                  color: '#F8F4F0',
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 800,
+                  fontSize: 'clamp(44px, 6.5vw, 92px)',
+                  letterSpacing: '-0.02em',
+                  lineHeight: 0.98,
+                  color: 'var(--white)',
                   marginBottom: '28px',
-                  textShadow: '0 0 80px rgba(232,0,29,0.12)',
+                  textShadow: '0 0 60px rgba(232,0,29,0.2)',
                 }}
               >
                 {phrase.text}
@@ -307,7 +308,8 @@ export default function CinematicSection() {
                 left: 0,
                 height: '100%',
                 width: '0%',
-                background: 'linear-gradient(90deg, #9B0015, #E8001D)',
+                background: 'var(--red)',
+                boxShadow: '0 0 10px var(--red)',
               }}
             />
           </div>
